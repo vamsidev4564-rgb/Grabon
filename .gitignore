@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Local environment files (keep the example templates)
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/.env.local
+
+# Logs and editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
