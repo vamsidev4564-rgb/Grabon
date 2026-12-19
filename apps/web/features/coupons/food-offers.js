@@ -1,0 +1,30 @@
+// Illustrative offers for the Food & Dining design preview.
+export const foodOffers = [
+  {
+    id: 'swiggy-instamart-snacks',
+    store: 'Swiggy Instamart',
+    logo: 'swiggy',
+    discount: '₹100 OFF',
+    title: 'Quick Grocery & Snacks Delivery',
+    description: 'Sample savings on eligible grocery and snack orders.',
+    status: 'Verified',
+    activity: 'Min order ₹599 · Checked 6 Dec',
+    type: 'coupon',
+    code: 'INSTA100',
+    conditions: 'Sample offer. Valid on eligible orders above ₹599.',
+    merchantUrl: 'https://www.swiggy.com/instamart',
+  },
+  {
+    id: 'zomato-weekend-dining',
+    store: 'Zomato',
+    logo: 'zomato',
+    discount: 'Up to 25% OFF',
+    title: 'Weekend Dining Out Specials',
+    description: 'Sample savings on dine-in bills at participating restaurants.',
+    status: 'Verified',
+    activity: 'No code required · Checked 6 Dec',
+    type: 'deal',
+    conditions: 'Sample offer. Valid on dine-in bill payments at participating restaurants.',
+    merchantUrl: 'https://www.zomato.com/',
+  },
+];

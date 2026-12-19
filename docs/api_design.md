@@ -859,6 +859,8 @@ Query parameters:
 
 - limit 
 
+The `search` filter matches coupon titles, descriptions and active store names.
+
 Example: 
 
 GET /api/v1/coupons?categoryId=675abc123456789012345201&sort=latest&page=1&limit=20 

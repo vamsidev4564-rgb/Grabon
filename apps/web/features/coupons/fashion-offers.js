@@ -1,0 +1,30 @@
+// Illustrative offers for the Fashion & Lifestyle design preview.
+export const fashionOffers = [
+  {
+    id: 'nykaa-skincare-combos',
+    store: 'Nykaa',
+    logo: 'nykaa',
+    discount: 'Up to 30% OFF',
+    title: 'Skincare & Sunscreens Combos',
+    description: 'Free shipping above ₹499 on selected skincare routines.',
+    status: 'Verified',
+    activity: 'Checked 5 Dec · No expiry listed',
+    type: 'deal',
+    conditions: 'Sample offer. No code needed. Discount is reflected on eligible product pages.',
+    merchantUrl: 'https://www.nykaa.com/',
+  },
+  {
+    id: 'ajio-ethnic-wardrobe',
+    store: 'AJIO',
+    logo: 'ajio',
+    discount: 'Extra 15% OFF',
+    title: 'Ethnic & Festive Wardrobe',
+    description: 'Extra 15% off on orders above ₹2,999 across selected indie labels.',
+    status: 'Verified',
+    activity: 'Checked 6 Dec · Exp 25 Dec',
+    type: 'coupon',
+    code: 'AJIOETHNIC15',
+    conditions: 'Sample offer. Minimum spend ₹2,999 on eligible items.',
+    merchantUrl: 'https://www.ajio.com/',
+  },
+];

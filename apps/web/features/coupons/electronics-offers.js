@@ -1,0 +1,30 @@
+// Illustrative offers for the Electronics & Gadgets design preview.
+export const electronicsOffers = [
+  {
+    id: 'amazon-laptops-work',
+    store: 'Amazon India',
+    logo: 'amazon',
+    discount: '₹3,000 OFF',
+    title: 'Laptops & Work-From-Home Gear',
+    description: 'Instant bank discount on select laptops above ₹45,000.',
+    status: 'Verified',
+    activity: 'Checked 6 Dec · Exp 24 Dec',
+    type: 'deal',
+    conditions: 'Sample offer. Instant bank discount applies at checkout with eligible cards.',
+    merchantUrl: 'https://www.amazon.in/',
+  },
+  {
+    id: 'flipkart-wireless-audio',
+    store: 'Flipkart',
+    logo: 'flipkart',
+    discount: 'Extra ₹750 OFF',
+    title: 'Wireless Audio & Smartwatches',
+    description: 'Applicable on orders above ₹4,999 across selected audio brands.',
+    status: 'Verified',
+    activity: 'Checked 5 Dec · Exp 21 Dec',
+    type: 'coupon',
+    code: 'FLKAUDIO750',
+    conditions: 'Sample offer. Minimum order ₹4,999 on eligible audio products.',
+    merchantUrl: 'https://www.flipkart.com/',
+  },
+];

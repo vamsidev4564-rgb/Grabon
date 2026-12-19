@@ -1,25 +1,27 @@
+import HomeHero from '../components/home-hero';
+import FeaturedCampaign from '../components/featured-campaign';
+import WhySmartDeals from '../components/why-smartdeals';
+import ExploreCategories from '../features/categories/explore-categories';
+import LiveTrendingDeals from '../features/coupons/live-trending-deals';
+import LatestDeals from '../features/coupons/latest-deals';
+import FashionDeals from '../features/coupons/fashion-deals';
+import FoodDeals from '../features/coupons/food-deals';
+import ElectronicsDeals from '../features/coupons/electronics-deals';
+import PopularStores from '../features/stores/popular-stores';
+
 export default function HomePage() {
   return (
-    <main className="page-shell">
-      <header className="site-header">
-        <a className="brand" href="/" aria-label="SmartDeals home">
-          SmartDeals
-        </a>
-      </header>
-
-      <section className="welcome" aria-labelledby="welcome-title">
-        <p className="eyebrow">Useful offers, clearly explained</p>
-        <h1 id="welcome-title">Discover deals from trusted merchants.</h1>
-        <p className="intro">
-          SmartDeals brings coupons and offers together, with their conditions
-          and verification status easy to understand.
-        </p>
-      </section>
-
-      <section className="empty-state" aria-label="Offers">
-        <h2>Offers are coming soon</h2>
-        <p>Store and coupon discovery will be added in the next build steps.</p>
-      </section>
+    <main id="main-content">
+      <HomeHero />
+      <ExploreCategories />
+      <FeaturedCampaign />
+      <LiveTrendingDeals />
+      <PopularStores />
+      <LatestDeals />
+      <FashionDeals />
+      <FoodDeals />
+      <ElectronicsDeals />
+      <WhySmartDeals />
     </main>
   );
 }
