@@ -28,7 +28,7 @@ test('joins active stores before counting and pagination and projects only publi
   const pipeline = Coupon.aggregate.mock.calls[0][0];
   const match = pipeline[0].$match;
   expect(match).toMatchObject(publicCouponMatch(now));
-  expect(match.storeId.toString()).toBe(id);
+  expect(match.storeId.$in.map((storeId) => storeId.toString())).toEqual([id]);
   expect(match).toMatchObject({ couponType: 'code', discountType: 'percentage', verificationStatus: 'verified' });
   expect(match.$and[0].$or[0].title.test('a.*')).toBe(true);
   expect(match.$and[0].$or[0].title.test('anything')).toBe(false);
@@ -59,7 +59,7 @@ test('requires a public category before applying a category filter', async () =>
   expect(Coupon.aggregate).not.toHaveBeenCalled();
   query.lean.mockResolvedValue({ _id: id, name: 'Fashion', slug: 'fashion', parentCategoryId: null });
   await listPublicCoupons(options, now);
-  expect(Coupon.aggregate.mock.calls[0][0][0].$match.categoryIds.toString()).toBe(id);
+  expect(Coupon.aggregate.mock.calls[0][0][0].$match.categoryIds.$in.map((categoryId) => categoryId.toString())).toEqual([id]);
 });
 
 test('uses inclusive date boundaries and deterministic featured sorting', async () => {

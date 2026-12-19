@@ -23,9 +23,10 @@ test('provides footer navigation and a contact link', () => {
 test.each([
   [PrivacyPage, 'Privacy Policy'],
   [TermsPage, 'Terms & Conditions'],
-])('marks the %s page as a draft', (Page, title) => {
+])('renders the current %s policy page', (Page, title) => {
   render(<Page />);
   expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-  expect(screen.getByText(/Draft for review/)).toBeInTheDocument();
+  expect(screen.getByText(/Last updated:/)).toBeInTheDocument();
+  expect(screen.queryByText(/Draft for review/)).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Back to homepage' })).toHaveAttribute('href', '/');
 });

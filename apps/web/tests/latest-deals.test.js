@@ -24,7 +24,7 @@ test('does not render preview codes in live trending or latest offers', async ()
 test('shows the all-deals page with live offers and no illustrative catalogue', async () => {
   const page = await DealsPage({ searchParams: Promise.resolve({}) });
   render(page);
-  expect(screen.getByRole('heading', { level: 1, name: 'All Deals' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: 'Explore All Deals' })).toBeInTheDocument();
   expect(await screen.findByText('No live offers are available right now.')).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Sample catalogue' })).not.toBeInTheDocument();
 });
