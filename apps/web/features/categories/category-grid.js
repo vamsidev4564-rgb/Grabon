@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import CategoryIcon from './category-icon';
+import { CategoryGridSkeleton } from '../catalogue/catalogue-skeletons';
 import { API_BASE_URL } from '../coupons/api-base';
 
 const PAGE_SIZE = 100;
@@ -85,7 +86,7 @@ export default function CategoryGrid({ compact = false }) {
   }
 
   if (state === 'loading') {
-    return <p className="category-grid-state" role="status">Loading categories…</p>;
+    return <CategoryGridSkeleton compact={compact} />;
   }
 
   if (state === 'unavailable') {

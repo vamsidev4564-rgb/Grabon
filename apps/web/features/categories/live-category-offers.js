@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import LiveOffers from '../coupons/live-offers';
+import OfferSkeletons from '../coupons/offer-skeletons';
 import { API_BASE_URL } from '../coupons/api-base';
 import CategoryIcon from './category-icon';
 
@@ -54,7 +55,12 @@ export default function LiveCategoryOffers({
           <h1>{displayName}</h1>
         </div>
       )}
-      {state === 'loading' && <p className={stateClass} role="status">Loading {categoryName} offers…</p>}
+      {state === 'loading' && (
+        <>
+          <p className="sr-only" role="status">Loading {categoryName} offers…</p>
+          <OfferSkeletons count={Math.min(limit, 3)} layout={layout} />
+        </>
+      )}
       {state === 'unavailable' && (
         <div className={stateClass} role="alert">
           <h2>Category offers are temporarily unavailable</h2>

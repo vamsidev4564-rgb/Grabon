@@ -4,6 +4,7 @@ import { cache } from 'react';
 import CouponCodeReveal from '../../../features/coupons/coupon-code-reveal';
 import CouponReportForm from '../../../features/coupons/coupon-report-form';
 import LiveOffers from '../../../features/coupons/live-offers';
+import RetryOfferLoad from '../../../features/coupons/retry-offer-load';
 import { API_BASE_URL } from '../../../features/coupons/api-base';
 import { cleanDescription } from '../../../features/seo/public-metadata';
 
@@ -51,9 +52,10 @@ export default async function CouponPage({ params }) {
     return (
       <main id="main-content" className="page-shell coupon-detail-page">
         <Link className="text-link" href="/deals">Back to offers</Link>
-        <section className="empty-state coupon-unavailable" role="status">
+        <section className="empty-state coupon-unavailable" role="alert">
           <h1>Offer temporarily unavailable</h1>
           <p>We could not load this offer right now. Please try again later.</p>
+          <RetryOfferLoad />
         </section>
       </main>
     );

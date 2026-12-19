@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { API_BASE_URL } from './api-base';
+import OfferSkeletons from './offer-skeletons';
 
 function formatActivity(value) {
   if (!value) return 'Recent activity';
@@ -14,9 +15,12 @@ function formatActivity(value) {
 export default function LiveTrendingDeals() {
   const [offers, setOffers] = useState([]);
   const [state, setState] = useState('loading');
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
+    setOffers([]);
+    setState('loading');
     fetch(`${API_BASE_URL}/trending?limit=6`, { cache: 'no-store', signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error('Trending service unavailable');
@@ -29,10 +33,10 @@ export default function LiveTrendingDeals() {
         if (error.name !== 'AbortError') setState('unavailable');
       });
     return () => controller.abort();
-  }, []);
+  }, [retryKey]);
 
   return (
-    <section className="trending-deals" id="trending" aria-labelledby="trending-title" tabIndex={-1}>
+    <section className="trending-deals" id="trending" aria-labelledby="trending-title" tabIndex={-1} aria-busy={state === 'loading'}>
       <div className="trending-container">
         <div className="trending-heading">
           <div>
@@ -41,11 +45,17 @@ export default function LiveTrendingDeals() {
           </div>
           <span className="trending-preview">Last 7 days</span>
         </div>
-        {state === 'loading' && <p className="empty-state" role="status">Loading trending offers…</p>}
+        {state === 'loading' && (
+          <>
+            <p className="sr-only" role="status">Loading trending offers…</p>
+            <OfferSkeletons className="live-trending-grid" />
+          </>
+        )}
         {state === 'unavailable' && (
-          <p className="empty-state" role="status">
-            Trending offers are temporarily unavailable. <Link className="text-link" href="/deals">Browse available offers</Link>.
-          </p>
+          <div className="empty-state" role="alert">
+            <p>Trending offers are temporarily unavailable. <Link className="text-link" href="/deals">Browse available offers</Link>.</p>
+            <button className="offer-action" type="button" onClick={() => setRetryKey((current) => current + 1)}>Try again</button>
+          </div>
         )}
         {state === 'ready' && offers.length === 0 && (
           <p className="empty-state">No offers are trending yet. Offers will appear here as customers reveal codes or visit merchants.</p>

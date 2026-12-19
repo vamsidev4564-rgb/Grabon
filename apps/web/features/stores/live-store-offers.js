@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import LiveOffers from '../coupons/live-offers';
+import OfferSkeletons from '../coupons/offer-skeletons';
 import { API_BASE_URL } from '../coupons/api-base';
 import StoreLogo from './store-logo';
 
@@ -48,7 +49,12 @@ export default function LiveStoreOffers({ slug, storeName }) {
         {store ? <StoreLogo store={store} /> : <span className="store-card-logo store-card-initials-fallback" aria-hidden="true">{displayName.slice(0, 2).toUpperCase()}</span>}
         <h1>{displayName}</h1>
       </div>
-      {state === 'loading' && <p className="empty-state store-page-state" role="status">Loading {storeName} offers…</p>}
+      {state === 'loading' && (
+        <>
+          <p className="sr-only" role="status">Loading {storeName} offers…</p>
+          <OfferSkeletons count={3} />
+        </>
+      )}
       {state === 'unavailable' && (
         <div className="empty-state store-page-state" role="alert">
           <h2>Store offers are temporarily unavailable</h2>

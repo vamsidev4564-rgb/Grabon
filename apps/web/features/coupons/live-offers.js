@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { API_BASE_URL } from './api-base';
+import OfferSkeletons from './offer-skeletons';
 
 const PAGE_SIZE = 24;
 
@@ -38,6 +39,7 @@ export default function LiveOffers({
         : heading === 'Available now' ? 'live offers' : heading.toLowerCase();
   const [offers, setOffers] = useState([]);
   const [state, setState] = useState('loading');
+  const [retryKey, setRetryKey] = useState(0);
   const [pagination, setPagination] = useState(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadMoreError, setLoadMoreError] = useState('');
@@ -81,7 +83,7 @@ export default function LiveOffers({
       controller.abort();
       loadMoreController.current?.abort();
     };
-  }, [query, categoryId, categoryIdsKey, storeId, storeIdsKey, excludeCouponId, couponType, discountType, verificationStatus, sort, pageLimit]);
+  }, [query, categoryId, categoryIdsKey, storeId, storeIdsKey, excludeCouponId, couponType, discountType, verificationStatus, sort, pageLimit, retryKey]);
 
   async function loadMore() {
     if (!pagination || loadingMore) return;
@@ -121,7 +123,7 @@ export default function LiveOffers({
   }
 
   return (
-    <section className={`live-offers${sectionClassName ? ` ${sectionClassName}` : ''}`} aria-labelledby={showHeading ? 'live-offers-title' : undefined} aria-label={showHeading ? undefined : sectionHeading}>
+    <section className={`live-offers${sectionClassName ? ` ${sectionClassName}` : ''}`} aria-labelledby={showHeading ? 'live-offers-title' : undefined} aria-label={showHeading ? undefined : sectionHeading} aria-busy={state === 'loading'}>
       {showHeading && (
         <div className="live-offers-heading">
           <div>
@@ -130,8 +132,18 @@ export default function LiveOffers({
           </div>
         </div>
       )}
-      {state === 'loading' && <p className="empty-state" role="status">{query ? 'Searching offers…' : `Loading ${collectionLabel}…`}</p>}
-      {state === 'unavailable' && <p className="empty-state" role="status">{query ? 'Search results are temporarily unavailable. Please try again shortly.' : hasCategoryFilter ? 'Category offers are temporarily unavailable. Please try again shortly.' : hasStoreFilter ? 'Store offers are temporarily unavailable. Please try again shortly.' : heading === 'Available now' ? 'Live offers are temporarily unavailable. Please try again shortly.' : `${heading} are temporarily unavailable. Please try again shortly.`}</p>}
+      {state === 'loading' && (
+        <>
+          <p className="sr-only" role="status">{query ? 'Searching offers…' : `Loading ${collectionLabel}…`}</p>
+          <OfferSkeletons count={Math.min(pageLimit, 6)} layout={layout} />
+        </>
+      )}
+      {state === 'unavailable' && (
+        <div className="empty-state" role="alert">
+          <p>{query ? 'Search results are temporarily unavailable.' : hasCategoryFilter ? 'Category offers are temporarily unavailable.' : hasStoreFilter ? 'Store offers are temporarily unavailable.' : heading === 'Available now' ? 'Live offers are temporarily unavailable.' : `${heading} are temporarily unavailable.`}</p>
+          <button className="offer-action" type="button" onClick={() => setRetryKey((current) => current + 1)}>Try again</button>
+        </div>
+      )}
       {state === 'ready' && offers.length === 0 && <p className="empty-state" role="status">{query ? `No offers match “${query}”. Try another search.` : hasCategoryFilter ? `No live offers are available in ${categoryName || 'the selected categories'} right now.` : hasStoreFilter ? `No live offers are available from ${storeName || 'the selected stores'} right now.` : heading === 'Available now' ? 'No live offers are available right now.' : `No ${collectionLabel} are available right now.`}</p>}
       {state === 'ready' && offers.length > 0 && (
         <div className={layout === 'editorial' ? 'editorial-offer-grid' : layout === 'horizontal' ? 'horizontal-offer-grid' : 'offer-grid live-offers-grid'}>

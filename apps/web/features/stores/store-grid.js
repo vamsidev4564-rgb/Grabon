@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { API_BASE_URL } from '../coupons/api-base';
 import StoreLogo from './store-logo';
+import { StoreGridSkeleton } from '../catalogue/catalogue-skeletons';
 
 const PAGE_SIZE = 100;
 
@@ -85,7 +86,7 @@ export default function StoreGrid({ compact = false }) {
   }
 
   if (state === 'loading') {
-    return <p className="store-grid-state" role="status">Loading stores…</p>;
+    return <StoreGridSkeleton />;
   }
 
   if (state === 'unavailable') {
