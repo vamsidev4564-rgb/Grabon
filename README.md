@@ -31,31 +31,21 @@ If Node.js cannot resolve Atlas SRV records, you can set `MONGODB_DNS_SERVERS` t
 
 Do not commit local `.env` files or credentials. The `.env.example` files contain configuration names and safe local defaults only.
 
-## Vercel deployment
+## Free personal preview deployment
 
-The web app and API are separate npm workspaces. Create two Vercel projects from the same Git repository:
+The Vercel Hobby project hosts `apps/web` for personal, non-commercial previews. The API is a separate Render web service configured by the repository's `render.yaml`; import the Blueprint from the repository root and choose the Free plan in Singapore. Render prompts for `MONGODB_URI` during initial Blueprint creation. Enter the URI directly in Render's environment form; never add it to this repository.
 
-1. Create the website project with root directory `apps/web`.
-2. Create the API project with root directory `apps/api`. Vercel detects the Express app exported by `src/app.js`.
-3. Select Node.js 24 for both projects.
+The Blueprint sets `NODE_ENV=production`, `NODE_VERSION=24.22.1`, and `FRONTEND_URL=https://grabon-omega.vercel.app`. After Render creates the service, copy its outbound ranges from **Connect → Outbound** and add those exact ranges to Atlas Network Access. Render's ranges are shared with services in the same region, so keep database authentication enabled.
 
-Set these variables on the website project:
+After the API is running, set these variables in the Vercel `grabon` project:
 
 - `NEXT_PUBLIC_API_URL=/api/v1` so browser requests use the website's own origin.
-- `API_SERVER_URL=https://<api-deployment-host>/api/v1` for server-side data requests and the website's API proxy.
-- `SITE_URL=https://<website-domain>` for the sitemap and robots file.
+- `API_SERVER_URL=https://<render-service-host>/api/v1` for server-side data requests and the website's API proxy.
+- `SITE_URL=https://grabon-omega.vercel.app` for the sitemap and robots file.
 
-Set these variables on the API project:
+Check `https://<render-service-host>/api/v1/health/ready`; it should report `ready` and `connected`. If the first admin still needs setup, temporarily set `ADMIN_SETUP_SECRET`, create the admin, and then remove the secret. Set `MONGODB_DNS_SERVERS` only if the deployed runtime needs a custom DNS resolver.
 
-- `NODE_ENV=production`
-- `FRONTEND_URL=https://<website-domain>`
-- `MONGODB_URI` with the production Atlas connection string.
-- `ADMIN_SETUP_SECRET` temporarily, for the first admin setup.
-- `MONGODB_DNS_SERVERS` only if the deployed runtime needs a custom DNS resolver.
-
-The website proxies browser requests under `/api/v1` to the API project so admin cookies remain on the website's origin. After setting the variables, check `https://<api-deployment-host>/api/v1/health/ready`; it should return `ready` and `connected`. Create the first admin, then remove `ADMIN_SETUP_SECRET`.
-
-Atlas Network Access must allow the deployed API runtime's outbound connection. The IP address previously allowed for local development is not the Vercel API's outbound address. Vercel function egress can be dynamic unless static egress is configured, so confirm the deployed project's network option before changing the Atlas allowlist.
+Render Free services sleep after 15 minutes without traffic and can take about a minute to wake, so this configuration is for a personal preview rather than a production launch.
 
 ## Initial administrator setup
 
