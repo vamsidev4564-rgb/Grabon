@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: grabon-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --workspace=@smartdeals/api --omit=dev
+    startCommand: npm run start --workspace=@smartdeals/api
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: FRONTEND_URL
+        value: https://grabon-omega.vercel.app
+      - key: MONGODB_URI
+        sync: false
